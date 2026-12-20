@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Miso ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+    --bg:#f8f6fc;
+    --purple:#8c70b5;
+    --dark:#30283c;
+    --light:#eee8f7;
+    --muted:#82798d;
+    --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+
+.topbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:16px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f8f6fceF;
+    backdrop-filter:blur(12px);
+    z-index:20;
+    border-bottom:1px solid #ebe5f2;
+}
+
+.logo{
+    font-weight:800;
+    color:var(--purple);
+    letter-spacing:1px;
+}
+
+.level-label{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:600;
+}
+
+.progress-wrap{
+    position:fixed;
+    top:57px;
+    left:0;
+    width:100%;
+    height:4px;
+    background:#e9e1f2;
+    z-index:21;
+}
+
+.progress{
+    height:100%;
+    background:var(--purple);
+    width:0%;
+    transition:.4s;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:105px 20px 45px;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    animation:appear .45s ease;
+}
+
+.page.active{display:flex}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h1,h2,h3{
+    font-family:'Playfair Display',serif;
+}
+
+h1{
+    font-size:clamp(40px,8vw,68px);
+    line-height:1.15;
+}
+
+h2{
+    font-size:clamp(29px,6vw,43px);
+}
+
+h3{font-size:22px}
+
+p{
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+}
+
+.small{
+    color:var(--purple);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+.subtitle{
+    max-width:430px;
+    margin:15px auto 27px;
+}
+
+.primary{
+    background:var(--purple);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:12px;
+    font-weight:700;
+    transition:.25s;
+    box-shadow:0 8px 22px #8c70b530;
+}
+
+.primary:hover{
+    transform:translateY(-3px);
+    background:#74579d;
+}
+
+.secondary{
+    background:white;
+    border:1px solid #e5dced;
+    padding:13px 22px;
+    border-radius:12px;
+    color:var(--dark);
+    transition:.25s;
+}
+
+.secondary:hover{
+    background:var(--light);
+}
+
+.card{
+    width:min(100%,510px);
+    background:white;
+    border:1px solid #eee8f5;
+    border-radius:22px;
+    padding:32px;
+    box-shadow:0 15px 50px #38234d0a;
+}
+
+.emoji{
+    font-size:46px;
+    margin-bottom:18px;
+}
+
+.divider{
+    height:3px;
+    width:42px;
+    background:var(--purple);
+    margin:20px auto;
+    border-radius:10px;
+}
+
+.options{
+    display:grid;
+    gap:12px;
+    margin-top:25px;
+}
+
+.option{
+    width:100%;
+    padding:15px;
+    text-align:left;
+    border:1px solid #eee8f5;
+    background:#fcfaff;
+    border-radius:12px;
+    color:var(--dark);
+    transition:.25s;
+}
+
+.option:hover{
+    border-color:var(--purple);
+    background:var(--light);
+    transform:translateX(4px);
+}
+
+.feedback{
+    display:none;
+    background:var(--light);
+    padding:17px;
+    border-radius:13px;
+    margin-top:20px;
+    animation:appear .3s;
+}
+
+.feedback.show{display:block}
+
+.game-stats{
+    display:flex;
+    gap:12px;
+    margin:20px 0;
+}
+
+.stat{
+    background:white;
+    padding:12px 20px;
+    border:1px solid #eee8f5;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.star-area{
+    width:min(100%,430px);
+    height:240px;
+    background:white;
+    border:1px solid #eee8f5;
+    border-radius:20px;
+    position:relative;
+    margin:20px 0;
+    overflow:hidden;
+}
+
+.hidden-star{
+    position:absolute;
+    font-size:27px;
+    border:none;
+    background:transparent;
+    animation:float 2s infinite ease-in-out;
+    transition:.2s;
+}
+
+.hidden-star:hover{transform:scale(1.3)}
+
+.hidden-star.found{
+    opacity:.25;
+    pointer-events:none;
+    animation:none;
+}
+
+@keyframes float{
+    50%{transform:translateY(-7px)}
+}
+
+.surprise-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    width:min(100%,450px);
+    margin:25px 0;
+}
+
+.surprise{
+    min-height:120px;
+    padding:16px;
+    background:white;
+    border:1px solid #eee8f5;
+    border-radius:16px;
+    color:var(--dark);
+    transition:.25s;
+}
+
+.surprise:hover{
+    transform:translateY(-4px);
+    border-color:var(--purple);
+}
+
+.surprise span{
+    display:block;
+    font-size:29px;
+    margin-bottom:9px;
+}
+
+.message-box{
+    display:none;
+    width:min(100%,450px);
+    background:var(--light);
+    border-radius:14px;
+    padding:20px;
+    margin:10px 0 20px;
+    animation:appear .3s;
+}
+
+.message-box.show{display:block}
+
+.final-text{
+    background:#f6f1fb;
+    border-radius:16px;
+    padding:23px;
+    margin:22px 0;
+    text-align:left;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.footer{
+    color:#aaa0b3;
+    font-size:11px;
+    margin-top:30px;
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+    background:var(--light);
+    padding:18px;
+    border-radius:14px;
+}
+
+.result.show{display:block}
+
+@media(max-width:480px){
+    .card{padding:24px 18px}
+    .star-area{height:220px}
+    .surprise{min-height:105px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo">a little something ♡</div>
+    <div class="level-label" id="levelLabel">WELCOME</div>
+</header>
+
+<div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+</div>
+
+<!-- LEVEL 1 -->
+<section class="page active" id="page1">
+
+    <div class="small">A special little journey</div>
+
+    <div class="emoji">💜</div>
+
+    <h1>Hey, Miso!</h1>
+
+    <p class="subtitle">
+        Sooo... someone decided to make a little
+        website for you. There are a few things
+        waiting inside. Ready to explore?
+    </p>
+
+    <button class="primary" onclick="goTo(2)">
+        Start the journey →
+    </button>
+
+    <div class="footer">No boring stuff, promise.</div>
+
+</section>
+
+<!-- LEVEL 2 -->
+<section class="page" id="page2">
+
+    <div class="small">Level 01 · Mood check</div>
+
+    <div class="card">
+
+        <div class="emoji">🧐</div>
+
+        <h2>First question!</h2>
+
+        <p class="subtitle">
+            Before we continue, let's see how things
+            are going on your side.
+        </p>
+
+        <div class="options">
+
+            <button class="option" onclick="mood(0)">
+                😊 Having a good day
+            </button>
+
+            <button class="option" onclick="mood(1)">
+                😐 It's just an ordinary day
+            </button>
+
+            <button class="option" onclick="mood(2)">
+                🙄 Still a little annoyed
+            </button>
+
+            <button class="option" onclick="mood(3)">
+                🤨 Let's see what you've got
+            </button>
+
+        </div>
+
+        <div class="feedback" id="moodFeedback"></div>
+
+        <button class="primary" style="margin-top:20px"
+        onclick="goTo(3)">Continue →</button>
+
+    </div>
+
+</section>
+
+<!-- LEVEL 3 -->
+<section class="page" id="page3">
+
+    <div class="small">Level 02 · Hidden objects</div>
+
+    <h2>Find the three stars!</h2>
+
+    <p class="subtitle">
+        There are three little stars hiding somewhere.
+        Tap all of them to unlock your next surprise.
+    </p>
+
+    <div class="game-stats">
+        <div class="stat">⭐ Found: <span id="foundCount">0</span>/3</div>
+        <div class="stat">🎁 Reward: Locked</div>
+    </div>
+
+    <div class="star-area" id="starArea">
+
+        <button class="hidden-star" style="top:18%;left:16%"
+        onclick="findStar(this)">⭐</button>
+
+        <button class="hidden-star" style="top:65%;left:72%"
+        onclick="findStar(this)">⭐</button>
+
+        <button class="hidden-star" style="top:36%;left:48%"
+        onclick="findStar(this)">⭐</button>
+
+        <span style="position:absolute;bottom:10px;left:0;right:0;
+        font-size:10px;color:#aaa0b3">
+            Look carefully... 👀
+        </span>
+
+    </div>
+
+    <div class="feedback" id="starFeedback"></div>
+
+    <button class="primary" id="starNext" disabled
+    onclick="goTo(4)" style="opacity:.5">
+        Unlock next level 🔒
+    </button>
+
+</section>
+
+<!-- LEVEL 4 -->
+<section class="page" id="page4">
+
+    <div class="small">Level 03 · Little surprises</div>
+
+    <h2>Choose your mystery!</h2>
+
+    <p class="subtitle">
+        Four little boxes. Four different messages.
+        Open whichever one catches your attention.
+    </p>
+
+    <div class="surprise-grid">
+
+        <button class="surprise" onclick="reveal(0)">
+            <span>💌</span>
+            A little note
+        </button>
+
+        <button class="surprise" onclick="reveal(1)">
+            <span>🫣</span>
+            Something honest
+        </button>
+
+        <button class="surprise" onclick="reveal(2)">
+            <span>✨</span>
+            A reminder
+        </button>
+
+        <button class="surprise" onclick="reveal(3)">
+            <span>🎁</span>
+            A secret
+        </button>
+
+    </div>
+
+    <div class="message-box" id="surpriseMessage"></div>
+
+    <button class="primary" onclick="goTo(5)">
+        Next level →
+    </button>
+
+</section>
+
+<!-- LEVEL 5 -->
+<section class="page" id="page5">
+
+    <div class="small">Level 04 · Quick little game</div>
+
+    <div class="card">
+
+        <div class="emoji">🧩</div>
+
+        <h2>A tiny challenge!</h2>
+
+        <p class="subtitle">
+            Which of these matters most in a good friendship?
+        </p>
+
+        <div class="options">
+
+            <button class="option" onclick="quiz(0)">
+                A. Winning every argument
+            </button>
+
+            <button class="option" onclick="quiz(1)">
+                B. Understanding each other
+            </button>
+
+            <button class="option" onclick="quiz(2)">
+                C. Never making mistakes
+            </button>
+
+        </div>
+
+        <div class="feedback" id="quizFeedback"></div>
+
+        <button class="primary" style="margin-top:20px"
+        onclick="goTo(6)">
+            One last level →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- LEVEL 6 -->
+<section class="page" id="page6">
+
+    <div class="small">Final level · A little honesty</div>
+
+    <div class="card">
+
+        <div class="emoji">💌</div>
+
+        <h2>Dear Miso,</h2>
+
+        <div class="divider"></div>
+
+        <div class="final-text">
+
+            I know that whole GC situation wasn't nice.
+
+            <br><br>
+
+            I wasn't teasing you, and I wasn't supporting
+            what Arbaz and Summi were saying. In fact,
+            I was trying to make them stop because I
+            genuinely didn't want you to feel uncomfortable.
+
+            <br><br>
+
+            But I understand that the whole situation
+            might still have upset you, and I'm sorry
+            you had to deal with that.
+
+            <br><br>
+
+            I value our friendship, and I never want
+            you to feel that you can't be comfortable
+            around me.
+
+            <br><br>
+
+            You don't have to pretend everything is fine.
+            I just wanted to make sure you knew where
+            I stood in all of this.
+
+            <br><br>
+
+            And yes, I actually made an entire website
+            instead of just typing a message. 😂
+
+        </div>
+
+        <p>No excuses. Just a little honesty. ♡</p>
+
+        <button class="primary" style="margin-top:25px"
+        onclick="goTo(7)">
+            Final question →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ENDING -->
+<section class="page" id="page7">
+
+    <div class="small">Journey completed</div>
+
+    <div class="emoji">🥹💜</div>
+
+    <h2>So, are we good?</h2>
+
+    <p class="subtitle">
+        I hope this little journey made you smile.
+        And more importantly, I hope you know
+        that our friendship matters.
+    </p>
+
+    <button class="primary" onclick="finish(0)">
+        Of course! 💜
+    </button>
+
+    <button class="secondary" style="margin-top:12px"
+    onclick="finish(1)">
+        I'll think about it 🙃
+    </button>
+
+    <div class="result" id="finalResult">
+        <h3 id="resultTitle"></h3>
+        <p id="resultText" style="margin-top:10px"></p>
+    </div>
+
+    <div class="footer">
+        Thanks for playing, Miso. ♡
+    </div>
+
+</section>
+
+<script>
+
+let currentPage=1;
+let found=0;
+
+function goTo(number){
+
+    document.getElementById("page"+currentPage)
+    .classList.remove("active");
+
+    currentPage=number;
+
+    document.getElementById("page"+currentPage)
+    .classList.add("active");
+
+    document.getElementById("levelLabel").textContent=
+    number===1?"WELCOME":"LEVEL "+(number-1)+" / 6";
+
+    document.getElementById("progress").style.width=
+    ((number-1)/6*100)+"%";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+const moods=[
+    "That's good! Hope the rest of your day stays just as nice. 💜",
+    "Fair enough. Let's see if this little adventure improves it.",
+    "Okay, honesty appreciated. No pressure, take your time. 🥹",
+    "Ohooo, challenge accepted. Let's see if this website passes your review. 😂"
+];
+
+function mood(index){
+
+    const box=document.getElementById("moodFeedback");
+
+    box.textContent=moods[index];
+    box.classList.add("show");
+
+}
+
+function findStar(element){
+
+    if(element.classList.contains("found"))return;
+
+    element.classList.add("found");
+
+    found++;
+
+    document.getElementById("foundCount").textContent=found;
+
+    if(found===3){
+
+        document.getElementById("starFeedback").textContent=
+        "YOU DID IT! All three stars found. Your surprise is unlocked! 🎉";
+
+        document.getElementById("starFeedback").classList.add("show");
+
+        const next=document.getElementById("starNext");
+
+        next.disabled=false;
+        next.style.opacity="1";
+        next.textContent="Continue to next level →";
+
+    }
+
+}
+
+const surprises=[
+
+    "Just wanted to remind you that your presence in our little GC genuinely matters. 💜",
+
+    "I wasn't on their side. I was actually trying to make them stop because I didn't want you to feel uncomfortable.",
+
+    "One awkward situation doesn't have to define a friendship. Understanding each other matters much more.",
+
+    "Your secret reward: one imaginary cookie, specially reserved for you. 🍪"
+
+];
+
+function reveal(index){
+
+    const box=document.getElementById("surpriseMessage");
+
+    box.textContent=surprises[index];
+
+    box.classList.add("show");
+
+}
+
+function quiz(answer){
+
+    const box=document.getElementById("quizFeedback");
+
+    if(answer===1){
+
+        box.textContent=
+        "Correct! 🎉 Understanding, respect and communication matter way more than being right all the time.";
+
+    }else{
+
+        box.textContent=
+        "Not quite! Give it another thought. Good friendships aren't about winning. 💜";
+
+    }
+
+    box.classList.add("show");
+
+}
+
+function finish(choice){
+
+    const result=document.getElementById("finalResult");
+
+    const title=document.getElementById("resultTitle");
+
+    const text=document.getElementById("resultText");
+
+    if(choice===0){
+
+        title.textContent="That means a lot! 💜";
+
+        text.textContent=
+        "Thank you, Miso! I'm glad we're okay. Here's to more laughs and fewer awkward GC situations. 😂";
+
+    }else{
+
+        title.textContent="Take your time. 🥹";
+
+        text.textContent=
+        "No pressure at all. I just wanted you to know that I genuinely value our friendship.";
+
+    }
+
+    result.classList.add("show");
+
+}
+
+</script>
+
+</body>
+</html>
